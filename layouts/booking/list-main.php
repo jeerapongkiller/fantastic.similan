@@ -342,6 +342,19 @@
                 isFirstItemUndeletable: true
             });
 
+            // Print Cash on tour receipts (80mm) of the selected travel date
+            $('#btn-print-cot').on('click', function() {
+                const travelDate = $('#search_travel').val();
+                if (!travelDate) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'กรุณาเลือก Travel Date ก่อนพิมพ์'
+                    });
+                    return;
+                }
+                window.open('./?pages=booking/print-cot&date=' + encodeURIComponent(travelDate), '_blank');
+            });
+
             // Ajax Search
             // --------------------------------------------------------------------
             jqForm.on("submit", function(e) {

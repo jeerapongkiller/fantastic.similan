@@ -110,6 +110,9 @@ if (isset($_POST['action']) && $_POST['action'] == "search") {
                                 <td><a <?php echo $href; ?>>
                                         <?php echo !empty($bopay_id[$bo_id[$i]]) ? '<span class="badge badge-pill ' . $bopay_name_class[$bo_id[$i]] . ' text-capitalized"> ' . $bopay_paid_name[$bo_id[$i]] . ' </span>' : '<span class="badge badge-pill badge-light-primary text-capitalized"> ไม่ได้ระบุ </span>'; ?>
                                     </a>
+                                    <?php if (!empty($bopay_id[$bo_id[$i]]) && $bopay_id[$bo_id[$i]] == 4) { ?>
+                                        <a href="./?pages=booking/print-cot&id=<?php echo $bo_id[$i]; ?>" target="_blank" class="d-inline-block text-nowrap mt-50" title="พิมพ์ใบ Cash on tour"><i data-feather="printer"></i> พิมพ์</a>
+                                    <?php } ?>
                                 </td>
                                 <td>
                                     <a <?php echo $href; ?>>

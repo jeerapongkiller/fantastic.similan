@@ -126,6 +126,7 @@ $day7 = date("Y-m-d", strtotime(" +6 day"));
                             </div>
                             <div class="col-md-2 col-12">
                                 <button type="submit" class="btn btn-primary" name="submit" value="submit">Search</button>
+                                <button type="button" class="btn btn-outline-primary text-nowrap mt-50" id="btn-print-cot"><i data-feather="printer"></i> พิมพ์ COT</button>
                             </div>
                         </div>
                     </form>
@@ -295,6 +296,9 @@ $day7 = date("Y-m-d", strtotime(" +6 day"));
                                                 <td><a <?php echo $href; ?>>
                                                         <?php echo !empty($bopay_id[$bo_id[$i]]) ? '<span class="badge badge-pill ' . $bopay_name_class[$bo_id[$i]] . ' text-capitalized"> ' . $bopay_paid_name[$bo_id[$i]] . ' </span>' : '<span class="badge badge-pill badge-light-primary text-capitalized"> ไม่ได้ระบุ </span>'; ?>
                                                     </a>
+                                                    <?php if (!empty($bopay_id[$bo_id[$i]]) && $bopay_id[$bo_id[$i]] == 4) { ?>
+                                                        <a href="./?pages=booking/print-cot&id=<?php echo $bo_id[$i]; ?>" target="_blank" class="d-inline-block text-nowrap mt-50" title="พิมพ์ใบ Cash on tour"><i data-feather="printer"></i> พิมพ์</a>
+                                                    <?php } ?>
                                                 </td>
                                                 <td>
                                                     <a <?php echo $href; ?>>

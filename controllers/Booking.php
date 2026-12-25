@@ -171,6 +171,49 @@ class Booking extends DB
         return $data;
     }
 
+    // Cash on tour (booking_payment_id = 4) receipts: all bookings of a travel date, or one booking
+    public function show_cot_receipts(string $travel_date, int $bo_id)
+    {
+        $query = "SELECT BO.id, BO.voucher_no_agent,
+                        BONO.bo_full as book_full,
+                        BP.travel_date as travel_date,
+                        BOPA.total_paid as cot,
+                        CUS.name as cus_name
+                    FROM bookings BO
+                    INNER JOIN booking_products BP
+                        ON BO.id = BP.booking_id
+                    INNER JOIN booking_paid BOPA
+                        ON BO.id = BOPA.booking_id
+                        AND BOPA.booking_payment_id = 4
+                    LEFT JOIN bookings_no BONO
+                        ON BO.id = BONO.booking_id
+                    LEFT JOIN customers CUS
+                        ON BO.id = CUS.booking_id
+                    WHERE BO.is_deleted = 0
+                        AND BP.is_deleted = 0
+                        AND BO.booking_status_id != 3
+                        AND BO.booking_status_id != 4
+                        AND BOPA.total_paid > 0
+        ";
+        $query .= $bo_id > 0 ? " AND BO.id = ?" : " AND BP.travel_date = ?";
+        $query .= " ORDER BY BO.id ASC, BOPA.id DESC, CUS.head DESC, CUS.id ASC";
+
+        $statement = $this->connection->prepare($query);
+        $bo_id > 0 ? $statement->bind_param("i", $bo_id) : $statement->bind_param("s", $travel_date);
+        $statement->execute();
+        $result = $statement->get_result();
+
+        // One receipt per booking: latest COT amount (same as booking list) and head customer
+        $data = array();
+        while ($row = $result->fetch_assoc()) {
+            if (!isset($data[$row['id']])) {
+                $data[$row['id']] = $row;
+            }
+        }
+
+        return array_values($data);
+    }
+
     public function show_agent()
     {
         $query = "SELECT id, name, company_type_id, is_approved
